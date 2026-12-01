@@ -1,0 +1,294 @@
+.venue-page {
+    max-width: 1080px;
+    margin-inline: auto;
+    padding: clamp(8px, 2vw, 24px);
+    color: #192940;
+}
+.venue-page h1 { margin: 0 0 20px; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; }
+.venue-page h2 { margin: 0 0 16px; font-size: 20px; }
+.venue-page a { color: #414E61; text-underline-offset: 3px; }
+.venue-page > a:first-child { display: inline-block; margin-bottom: 16px; }
+.venue-page .venue-button, .venue-page button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid #C1C4C5;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #2F3D52;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+.venue-page .venue-button--primary { background: #414E61; border-color: #414E61; color: #FFFFFF; }
+.venue-page .venue-button--danger { border-color: #DBBFBE; color: #912D39; }
+.venue-page button:hover, .venue-page .venue-button:hover { filter: brightness(.93); }
+.venue-page a + a { margin-inline-start: 10px; }
+.venue-card, .venue-table {
+    margin-block: 16px;
+    border: 1px solid #DEDEDC;
+    border-radius: 14px;
+    background: #FFFFFF;
+}
+.venue-card { padding: clamp(14px, 3vw, 24px); }
+.venue-table { overflow-x: auto; }
+.venue-table table { width: 100%; min-width: 440px; border-collapse: collapse; text-align: left; }
+.venue-table :is(th, td) { padding: 13px 16px; border-bottom: 1px solid #EFEEEA; }
+.venue-table thead { background: #EEEDE9; }
+.venue-table tbody tr:last-child > * { border-bottom: 0; }
+.venue-status { display: inline-block; padding: 4px 10px; border-radius: 50px; background: #EEEDE9; font-size: 12px; font-weight: 700; }
+.venue-status--pending { background: #F5F1EC; color: #8C2430; }
+.venue-status--approved { background: #EBEAE7; color: #374458; }
+.venue-status--rejected { background: #EFE6E2; color: #8F2A36; }
+.venue-details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; }
+.venue-details dt { font-weight: 700; }
+.venue-details dd { margin: 0; overflow-wrap: anywhere; }
+.venue-form { max-width: 680px; display: grid; gap: 16px; justify-items: start; }
+.venue-form > div { width: 100%; }
+.venue-form label { display: block; margin-bottom: 5px; font-weight: 650; }
+.venue-form :is(input:not([type="hidden"]), textarea) {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #C1C4C5;
+    border-radius: 8px;
+    color: inherit;
+    font: inherit;
+}
+.venue-form textarea { min-height: 100px; resize: vertical; }
+.venue-page > form:not(.venue-form) { margin-block: 12px; }
+.venue-page [role="status"] { color: #374458; }
+.venue-page [role="alert"], .venue-form div > p { color: #912D39; }
+@media (max-width: 600px) {
+    .venue-details { grid-template-columns: 1fr; gap: 4px; }
+    .venue-details dd + dt { margin-top: 8px; }
+}
+
+.convene-admin-ui #admin-content .venue-editor,
+.convene-admin-ui .management-dialog .venue-editor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+.venue-editor .venue-form-wide,
+.venue-editor > :last-child {
+    grid-column: 1 / -1;
+}
+
+.venue-photo-editor {
+    min-width: 0;
+    margin: 0;
+    padding: .75rem;
+    border: 1px solid var(--convene-border, #CFD0D1);
+    border-radius: .75rem;
+}
+
+.venue-photo-editor .venue-photo-hint {
+    margin: 0 0 .65rem;
+}
+
+.venue-photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .75rem;
+    width: 100%;
+}
+
+.venue-photo-grid figure {
+    flex: 0 0 min(12rem, calc((100% - .75rem) / 2));
+    min-width: 0;
+    margin: 0;
+}
+
+.venue-photo-grid .venue-photo--primary {
+    flex-basis: 100%;
+}
+
+.venue-photo-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--dar-stone, #F5F2ED);
+    border-radius: .65rem;
+}
+
+.venue-photo-grid .venue-photo--primary img {
+    aspect-ratio: 16 / 9;
+    max-height: 28rem;
+}
+
+.venue-photo-grid figcaption {
+    margin: .4rem 0 0;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.venue-photo-editor [for="venue-photos"] {
+    margin-top: .85rem;
+}
+
+.venue-photo-editor .venue-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.venue-photo-editor figure {
+    position: relative;
+}
+
+.venue-photo-editor .venue-photo-choice {
+    position: relative;
+    display: block;
+    margin: 0;
+    border-radius: .65rem;
+    cursor: pointer;
+}
+
+.convene-admin-ui #admin-content .venue-photo-choice input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    clip-path: inset(50%);
+}
+
+.venue-photo-choice:has(input:checked) {
+    box-shadow: 0 0 0 2px var(--nv-wine, #8A1F2C);
+}
+
+.venue-photo-choice:has(input:focus-visible) {
+    outline: 2px solid var(--nv-navy, #0E1F38);
+    outline-offset: 4px;
+}
+
+.venue-photo-badge {
+    position: absolute;
+    inset: auto .35rem .35rem;
+    width: fit-content;
+    max-width: calc(100% - .7rem);
+    padding: .2rem .5rem;
+    border-radius: 1rem;
+    color: white;
+    background: var(--nv-navy, #0E1F38);
+    font-size: .75rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.venue-photo-choice input:checked ~ .venue-photo-badge {
+    background: var(--nv-wine, #8A1F2C);
+}
+
+.venue-photo-choice input:checked ~ .venue-photo-badge span:first-child,
+.venue-photo-choice input:not(:checked) ~ .venue-photo-badge span:last-child {
+    display: none;
+}
+
+.convene-admin-ui #admin-content .venue-photo-editor .venue-photo-remove {
+    position: absolute;
+    inset: .35rem .35rem auto auto;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--nv-navy, #0E1F38);
+    background: var(--nv-cream, #F7F5F0);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.convene-admin-ui #admin-content .venue-photo-editor .venue-photo-remove:hover:not(:disabled) {
+    color: white;
+    background: var(--nv-wine, #8A1F2C);
+}
+
+.venue-photo-editor .venue-photo-remove:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.venue-detail-heading,
+.venue-detail-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.venue-detail-heading {
+    justify-content: space-between;
+    margin: .9rem 0;
+}
+
+.venue-detail-heading h1,
+.venue-detail-actions form {
+    margin: 0;
+}
+
+.venue-detail-page .venue-card {
+    padding: 1rem;
+    margin: 0 0 .85rem;
+}
+
+@media (max-width: 600px) {
+    .convene-admin-ui #admin-content .venue-editor,
+    .convene-admin-ui .management-dialog .venue-editor {
+        grid-template-columns: 1fr;
+    }
+
+    .venue-photo-editor .venue-photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Venue form: location on the map (owner/venues/_fields, js/venue-location.js) ---------- */
+.venue-location {
+    display: grid;
+    gap: .85rem;
+    min-width: 0;
+    margin: 0;
+    padding: .9rem;
+    border: 1px solid var(--convene-border, #CFD0D1);
+    border-radius: .75rem;
+}
+.venue-location legend { padding: 0 .35rem; font-weight: 600; }
+.venue-location p { margin: 0; }
+.venue-location .venue-location__hint,
+.venue-location .venue-location__how { color: #5F6B7A; font-size: .875rem; line-height: 1.5; }
+.venue-location__street,
+.venue-location__finder,
+.venue-location__coords > div { display: grid; gap: .35rem; min-width: 0; }
+.venue-location__finder { gap: .6rem; }
+.venue-location__finder[hidden],
+.venue-location__preview[hidden] { display: none; }
+.venue-location__paste { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.venue-location__tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+.venue-location__coords { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.venue-location__preview { display: grid; gap: .45rem; }
+.venue-location__preview iframe {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border: 1px solid var(--convene-border, #CFD0D1);
+    border-radius: .65rem;
+    background: #EBEAE7;
+}
+.venue-location__preview [role="status"] { color: #374458; font-size: .875rem; }
+.venue-location.has-pin .venue-location__preview [role="status"] { color: #0E1F38; font-weight: 600; }
+
+@media (max-width: 600px) {
+    .venue-location__paste { grid-template-columns: 1fr; }
+    .venue-location__preview iframe { height: 180px; }
+}

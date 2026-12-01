@@ -1,0 +1,19 @@
+:root {
+    --color-navy: #192940;
+    --color-cream: #FFFFFF;
+    --color-warm: #CFA6A7;
+    --color-white: #FFFFFF;
+    --color-sage: #5A6574;
+}
+
+:root {
+    --dar-brass-ink: #0E1F38;
+    --dar-brass-ivory: #FFFFFF;
+    --dar-brass-surface: #FFFFFF;
+    --dar-brass-accent: #9B414B;
+    --dar-brass-muted: #3B495C;
+    --dar-brass-border: #C5C7C9;
+    --dar-brass-highlight: #F5F0EC;
+    --dar-brass-heading: "Playfair Display", Georgia, serif;
+    --dar-brass-body: Raleway, system-ui, sans-serif;
+}

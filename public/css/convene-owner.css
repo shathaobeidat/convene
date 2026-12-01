@@ -1,0 +1,321 @@
+
+/* Owner pages share the admin shell, panels, buttons and table controls. */
+.convene-admin-ui #admin-content .venue-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.convene-admin-ui #admin-content .venue-page :is(.venue-card, .venue-table) {
+    border-color: var(--admin-ui-border);
+    border-radius: var(--admin-ui-radius);
+}
+
+.convene-admin-ui #admin-content .venue-card {
+    padding: var(--admin-panel-padding);
+    box-shadow: var(--admin-ui-shadow);
+}
+
+.convene-admin-ui #admin-content .venue-page .admin-list-heading h1 { margin: 0; }
+.convene-admin-ui #admin-content .venue-page button:hover { filter: none; }
+.convene-admin-ui #admin-content .venue-page .venue-button--primary {
+    border-color: transparent;
+    background: var(--convene-warm);
+    color: var(--convene-navy);
+}
+.convene-admin-ui #admin-content .venue-page .venue-button--primary:hover {
+    background: color-mix(in srgb, var(--convene-warm) 75%, var(--convene-white));
+}
+
+.convene-admin-ui #admin-content .owner-filter-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+
+.owner-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-inline-start: auto;
+}
+
+.convene-admin-ui #admin-content .owner-filter-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+    gap: 12px;
+}
+
+.convene-admin-ui #admin-content .owner-filter-form label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.convene-admin-ui #admin-content .owner-filter-form :is(input, select) {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+}
+
+.convene-admin-ui #admin-content .owner-editor {
+    display: grid;
+    gap: 12px;
+    max-width: 780px;
+}
+
+.convene-admin-ui #admin-content .owner-editor :is(fieldset, input, select, textarea) { min-width: 0; }
+.convene-admin-ui #admin-content .owner-editor :is(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+.convene-admin-ui #admin-content .owner-editor :is(input[type="file"], textarea) { max-width: 100%; }
+.convene-admin-ui #admin-content .owner-editor textarea { resize: vertical; }
+.convene-admin-ui #admin-content .owner-editor :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--convene-sage);
+}
+.convene-admin-ui #admin-content .owner-editor fieldset {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--admin-ui-border);
+    border-radius: 10px;
+}
+.convene-admin-ui #admin-content .owner-editor fieldset label:has(input[type="checkbox"]) { margin: 0; }
+.convene-admin-ui #admin-content .owner-editor button[type="submit"] { justify-self: start; }
+.convene-admin-ui #admin-content .owner-editor [role="alert"] { margin: 4px 0 0; }
+
+.convene-admin-ui #admin-content :is(.package-editor--edit, .space-editor) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+}
+
+.package-editor--edit .package-name-field { grid-column: span 2; }
+.package-editor--edit > :is(fieldset, .package-form-wide, .management-edit-actions) { grid-column: 1 / -1; }
+.space-editor > :is(fieldset, .space-editor-wide, .management-edit-actions) { grid-column: 1 / -1; }
+
+.convene-admin-ui #admin-content .owner-editor :is(.package-field-hint, #space-images-hint) {
+    margin: 0;
+    color: var(--convene-sage);
+    font-size: .875rem;
+}
+
+.package-space-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 6px;
+}
+
+.convene-admin-ui #admin-content .package-editor .package-choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    min-height: 34px;
+    color: var(--convene-navy);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.convene-admin-ui #admin-content .package-editor .package-choice input[type="checkbox"] {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--nv-wine, #8A1F2C);
+}
+
+.package-space-option {
+    padding: 6px 8px;
+    border: 1px solid var(--admin-ui-border);
+    border-radius: 8px;
+}
+
+.package-space-option:hover { background: var(--dar-stone, var(--convene-cream)); }
+.package-space-option:has(input:checked) {
+    background: var(--nv-wine-soft, #EEE4E0);
+    border-color: var(--nv-wine, #8A1F2C);
+}
+
+.package-dropdown-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.package-dropdown {
+    border: 1px solid var(--admin-ui-border);
+    border-radius: 10px;
+    background: var(--convene-white);
+}
+
+.package-dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+
+.package-dropdown summary::-webkit-details-marker { display: none; }
+
+.package-dropdown summary::after {
+    content: "";
+    flex: 0 0 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.package-dropdown[open] summary::after { transform: translateY(2px) rotate(225deg); }
+
+.package-dropdown-options {
+    max-height: 12rem;
+    overflow-y: auto;
+    padding: 4px 6px;
+    border-top: 1px solid var(--admin-ui-border);
+}
+
+.package-dropdown-options .package-choice {
+    padding: 5px 6px;
+    border-radius: 6px;
+}
+
+.package-dropdown-options .package-choice:hover { background: var(--dar-stone, var(--convene-cream)); }
+.package-dropdown-options .package-choice:has(input:checked) { background: var(--nv-wine-soft, #EEE4E0); }
+
+.package-service-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    column-gap: 12px;
+}
+
+.package-service-row > div { flex: 1 1 190px; min-width: 0; }
+
+@media (max-width: 600px) {
+    .convene-admin-ui #admin-content :is(.package-editor--edit, .space-editor) { grid-template-columns: minmax(0, 1fr); }
+    .package-editor--edit .package-name-field { grid-column: auto; }
+}
+
+.convene-admin-ui #admin-content .owner-editor .owner-space-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+}
+.convene-admin-ui #admin-content .owner-editor .owner-space-images legend { grid-column: 1 / -1; }
+.convene-admin-ui #admin-content .owner-space-image {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--convene-cream);
+}
+.convene-admin-ui #admin-content .owner-space-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+.convene-admin-ui #admin-content .owner-editor .owner-space-image__delete {
+    position: absolute;
+    z-index: 1;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    width: 34px;
+    min-height: 34px;
+    place-items: center;
+    padding: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: #9B404A;
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(14, 31, 56, 0.28);
+    cursor: pointer;
+}
+.convene-admin-ui #admin-content .owner-editor .owner-space-image__delete:hover { background: #902B37; }
+.convene-admin-ui #admin-content .owner-editor .owner-space-image__delete:disabled {
+    background: #727A87;
+    cursor: not-allowed;
+}
+.owner-space-image__delete svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.convene-admin-ui #admin-content .owner-space-image figcaption { padding: 5px 8px; color: var(--convene-sage); font-size: 12px; font-weight: 700; }
+.convene-admin-ui #admin-content .owner-space-images__hint { grid-column: 1 / -1; margin: 0; color: #656F7D; font-size: 12px; }
+.convene-admin-ui #admin-content .owner-record .dashboard-panel h2 { margin-bottom: 8px; }
+.convene-admin-ui #admin-content .owner-record .dashboard-panel ul { margin: 0; padding-inline-start: 20px; }
+.convene-admin-ui #admin-content .owner-record .dashboard-panel > p { margin: 0 0 8px; }
+.convene-admin-ui #admin-content .owner-record .dashboard-panel > p:last-child { margin-bottom: 0; }
+.convene-admin-ui #admin-content .owner-record > .admin-button { margin-top: 16px; }
+.convene-admin-ui #admin-content .admin-dashboard-stats > article { grid-template-rows: auto 1fr; }
+.convene-admin-ui #admin-content .dashboard-quick-actions a { min-height: 60px; }
+.convene-admin-ui #admin-content .calendar-controls button {
+    margin-inline-start: auto;
+    border-radius: 10px;
+}
+
+.convene-admin-ui #admin-content .owner-filter-form--compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.owner-filter-form--compact > div:first-child { flex: 2 1 220px; min-width: 0; }
+.owner-filter-form--compact > div:nth-child(2) { flex: 1 1 150px; min-width: 0; }
+
+.owner-filter-form:not(.owner-filter-form--compact) > .owner-filter-actions {
+    grid-column: 1 / -1;
+    align-self: end;
+    justify-content: flex-end;
+}
+
+/* Space layout form: type dropdown with an icon preview; the name field only for "Other"
+   (owner/space-layouts/fields). Works on the page and inside the edit dialog. */
+.owner-layout-type,
+.owner-layout-custom { display: grid; gap: .35rem; min-width: 0; }
+.owner-layout-type__control { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: .6rem; align-items: center; }
+.owner-layout-type__icons {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--convene-border, #CFD0D1);
+    border-radius: .65rem;
+    background: #F7F5F0;
+    color: #0E1F38;
+}
+.owner-layout-type__icons > span { display: none; }
+.owner-layout-type__icons svg { display: block; width: 26px; height: 26px; }
+.owner-layout-type__hint { margin: 0; color: #5F6B7A; font-size: .85rem; }
+.owner-layout-custom label span { color: #5F6B7A; font-weight: 400; }
+
+/* Show the icon of the selected type (the generic one before a choice). */
+.owner-layout-type:has(option[value=""]:checked) [data-layout-icon="other"],
+.owner-layout-type:has(option[value="theatre"]:checked) [data-layout-icon="theatre"],
+.owner-layout-type:has(option[value="banquet"]:checked) [data-layout-icon="banquet"],
+.owner-layout-type:has(option[value="boardroom"]:checked) [data-layout-icon="boardroom"],
+.owner-layout-type:has(option[value="classroom"]:checked) [data-layout-icon="classroom"],
+.owner-layout-type:has(option[value="u-shape"]:checked) [data-layout-icon="u-shape"],
+.owner-layout-type:has(option[value="cabaret"]:checked) [data-layout-icon="cabaret"],
+.owner-layout-type:has(option[value="standing"]:checked) [data-layout-icon="standing"],
+.owner-layout-type:has(option[value="other"]:checked) [data-layout-icon="other"] { display: block; }
+
+/* The "Other" name is only needed for "Other" (browsers without :has() always show it). */
+@supports selector(:has(*)) {
+    form:not(:has(#type option[value="other"]:checked)) .owner-layout-custom { display: none; }
+}

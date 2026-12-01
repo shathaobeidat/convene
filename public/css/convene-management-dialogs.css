@@ -1,0 +1,231 @@
+.management-dialog {
+    box-sizing: border-box;
+    width: min(780px, calc(100% - 24px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    color: var(--convene-navy);
+    background: var(--convene-white);
+    border: 1px solid var(--admin-ui-border);
+    border-radius: 14px;
+    box-shadow: 0 20px 64px rgba(14, 31, 56, .23);
+    overflow: hidden;
+}
+
+.management-dialog[open] { display: flex; flex-direction: column; }
+body:has(:is(.management-dialog, .admin-nav-drawer)[open]) { overflow: hidden; }
+.management-dialog--delete, .management-dialog--preview { width: min(480px, calc(100% - 24px)); }
+
+.management-dialog-header,
+.management-dialog-footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+}
+
+.management-dialog-header {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--admin-ui-border);
+}
+
+.convene-admin-ui #admin-content .management-dialog-header h2 {
+    margin: 0;
+    min-width: 0;
+    font-size: 22px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.convene-admin-ui #admin-content .management-dialog-header [data-dialog-close] {
+    flex: 0 0 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: 24px/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.management-dialog-body {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 16px 20px;
+    overflow-wrap: anywhere;
+}
+
+.management-dialog-body > :first-child:not([data-edit-page]),
+.management-dialog--preview p { margin: 0; }
+.management-dialog--preview p { white-space: pre-wrap; }
+.management-dialog--delete .management-dialog-header { padding-block: 12px; }
+.management-dialog--delete .management-dialog-body { padding-block: 16px; }
+.management-dialog--delete p { margin: 0; }
+
+.management-dialog-footer {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    padding-block: 12px;
+    border-top: 1px solid var(--admin-ui-border);
+}
+
+.convene-admin-ui #admin-content .management-dialog [data-edit-page] h1 { display: none; }
+.convene-admin-ui #admin-content .management-dialog [data-edit-page] .admin-title-row { display: none; }
+.convene-admin-ui #admin-content .management-dialog [data-edit-page] :is(.admin-edit-form, .event-types-form) {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .management-dialog { max-height: calc(100dvh - 24px); }
+    .management-dialog-header, .management-dialog-body, .management-dialog-footer { padding-inline: 14px; }
+    .management-dialog-body { padding-block: 14px; }
+    .convene-admin-ui #admin-content .management-dialog-header [data-dialog-close] { flex-basis: 44px; height: 44px; }
+}
+
+.management-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.convene-admin-ui #admin-content .management-edit-actions {
+    justify-content: flex-end;
+    padding-top: 12px;
+    border-top: 1px solid var(--admin-ui-border);
+    align-self: stretch;
+}
+
+.convene-admin-ui #admin-content .management-dialog [data-edit-page] :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.convene-admin-ui #admin-content .management-dialog .management-edit-actions > .admin-button {
+    max-width: 100%;
+    text-align: center;
+}
+
+.convene-admin-ui #admin-content .management-dialog [data-edit-page] textarea {
+    min-height: 4.25rem;
+    resize: vertical;
+}
+
+.convene-admin-ui #admin-content .management-dialog .owner-editor > p {
+    margin-block: 0;
+}
+
+.convene-admin-ui #admin-content .management-edit-actions > .admin-button {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.convene-admin-ui #admin-content .management-dialog .management-user-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.convene-admin-ui #admin-content .management-dialog .management-user-fields :is(input, select) {
+    margin-bottom: 0;
+}
+
+.convene-admin-ui #admin-content .management-dialog [data-create-form] .management-create-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 12px 16px;
+}
+
+.management-create-grid > .management-edit-actions,
+.management-create-grid > fieldset,
+.management-create-grid > .management-form-wide {
+    grid-column: 1 / -1;
+}
+
+
+/* ---- Confirmation dialog: match the Dar admin theme (works with or without convene-admin-actions.css) ---- */
+.management-dialog::backdrop { background: rgba(14, 31, 56, 0.45); }
+
+.convene-admin-ui #admin-content .management-dialog-header h2 {
+    font-family: var(--admin-ui-heading);
+    font-weight: 600;
+    color: var(--convene-navy);
+}
+
+.convene-admin-ui #admin-content .management-dialog-header [data-dialog-close] {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--convene-navy);
+}
+
+.convene-admin-ui #admin-content .management-dialog-header [data-dialog-close]:hover {
+    background: var(--dar-stone, var(--convene-cream));
+    border-color: var(--admin-ui-border);
+}
+
+.management-dialog--delete #management-delete-message {
+    color: var(--convene-sage);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.convene-admin-ui #admin-content .management-dialog-footer .admin-button {
+    min-height: 40px;
+    padding: 8px 20px;
+    border: 1px solid var(--admin-ui-border);
+    border-radius: 999px;
+    background: var(--dar-ivory, var(--convene-white));
+    color: var(--convene-navy);
+    font: 700 13px/1.4 var(--admin-ui-body);
+    letter-spacing: .03em;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.convene-admin-ui #admin-content .management-dialog-footer .admin-button:hover {
+    background: var(--convene-cream);
+    border-color: var(--convene-sage);
+}
+
+/* Destructive confirm button */
+.convene-admin-ui #admin-content .management-dialog-footer .admin-button--danger {
+    border-color: #8A1F2C;
+    background: #8A1F2C;
+    color: var(--dar-ivory, #FFFFFF);
+}
+
+.convene-admin-ui #admin-content .management-dialog-footer .admin-button--danger:hover {
+    border-color: #8A1F2C;
+    background: #8A1F2C;
+}
+
+/* Non-destructive confirm (e.g. activate / deactivate) */
+.convene-admin-ui #admin-content .management-dialog-footer .admin-button--primary {
+    border-color: var(--convene-navy);
+    background: var(--convene-navy);
+    color: var(--dar-ivory, #FFFFFF);
+}
+
+.convene-admin-ui #admin-content .management-dialog-footer .admin-button--primary:hover {
+    border-color: #233349;
+    background: #233349;
+}
+
+.convene-admin-ui #admin-content .management-dialog-footer .admin-button:focus-visible {
+    outline: 2px solid var(--dar-brass, var(--convene-sage));
+    outline-offset: 2px;
+}

@@ -1,0 +1,34 @@
+.convene-toasts {
+    position: fixed;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    z-index: 1100;
+    display: grid;
+    gap: .5rem;
+    width: min(24rem, calc(100vw - 2rem));
+}
+
+.convene-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .8rem 1rem;
+    border-inline-start: 4px solid #5A6574;
+    border-radius: .65rem;
+    background: #192940;
+    color: #FFFFFF;
+    box-shadow: 0 6px 22px rgba(25, 41, 64, 0.208);
+    font: 500 .9rem/1.45 system-ui, sans-serif;
+}
+
+.convene-toast--warning { border-inline-start-color: #CFA6A7; }
+.convene-toast--error { border-inline-start-color: #C99B9D; }
+
+.convene-toast button {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.25rem;
+}

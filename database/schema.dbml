@@ -1,0 +1,219 @@
+// Convene database schema, generated from the live database.
+// Paste into https://dbdiagram.io
+
+Table bookings {
+  id "bigint(20)" [pk, increment]
+  customer_id "bigint(20)" [not null]
+  venue_id "bigint(20)" [not null]
+  status "enum('pending','confirmed','completed','cancelled','rejected')" [not null, default: 'pending']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table booking_details {
+  id "bigint(20)" [pk, increment]
+  booking_id "bigint(20)" [not null]
+  space_id "bigint(20)" [not null]
+  space_layout_id "bigint(20)" [not null]
+  event_type_id "bigint(20)" [not null]
+  package_id "bigint(20)"
+  start_at datetime [not null]
+  end_at datetime [not null]
+  guest_count "int(10)"
+  pricing_type "enum('hourly','package')" [not null]
+  unit_price "decimal(10,2)" [not null]
+  total_price "decimal(10,2)" [not null]
+  commission_rate "decimal(5,2)" [not null, default: 0.00]
+  commission_amount "decimal(10,2)" [not null, default: 0.00]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table categories {
+  id "bigint(20)" [pk, increment]
+  name "varchar(255)" [not null]
+  user_id "bigint(20)" [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table event_types {
+  id "bigint(20)" [pk, increment]
+  name "varchar(100)" [not null, unique]
+  description text
+}
+
+Table favorites {
+  id "bigint(20)" [pk, increment]
+  user_id "bigint(20)" [not null]
+  space_id "bigint(20)" [not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table layout_event_types {
+  space_layout_id "bigint(20)" [not null]
+  event_type_id "bigint(20)" [not null]
+
+  indexes {
+    (space_layout_id, event_type_id) [pk]
+  }
+}
+
+Table packages {
+  id "bigint(20)" [pk, increment]
+  owner_id "bigint(20)" [not null]
+  name "varchar(255)" [not null]
+  description text
+  price "decimal(10,2)" [not null]
+  duration_minutes "int(10)" [not null]
+  min_guests "int(10)" [not null]
+  max_guests "int(10)" [not null]
+  is_active "tinyint(1)" [not null, default: 1]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table package_event_types {
+  package_id "bigint(20)" [not null]
+  event_type_id "bigint(20)" [not null]
+
+  indexes {
+    (package_id, event_type_id) [pk]
+  }
+}
+
+Table package_items {
+  id "bigint(20)" [pk, increment]
+  package_id "bigint(20)" [not null]
+  space_id "bigint(20)"
+  name "varchar(255)" [not null]
+  description text
+}
+
+Table payments {
+  id "bigint(20)" [pk, increment]
+  booking_id "bigint(20)" [not null]
+  amount "decimal(10,2)" [not null]
+  payment_method "enum('cash','bank_transfer','online')" [not null]
+  status "enum('pending','paid','failed','refunded')" [not null, default: 'pending']
+  transaction_reference "varchar(255)"
+  paid_at datetime
+  created_at timestamp
+  updated_at timestamp
+  stripe_usd_cents "int(10)"
+  stripe_transfer_id "varchar(255)" [unique]
+  stripe_checkout_key "char(36)" [unique]
+}
+
+Table reviews {
+  id "bigint(20)" [pk, increment]
+  booking_id "bigint(20)" [not null, unique]
+  rating "tinyint(3)" [not null]
+  comment text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table spaces {
+  id "bigint(20)" [pk, increment]
+  venue_id "bigint(20)" [not null]
+  name "varchar(255)" [not null]
+  description text
+  capacity "int(10)" [not null]
+  hourly_rate "decimal(10,2)" [not null]
+  status "enum('active','inactive','maintenance')" [not null, default: 'active']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table space_images {
+  id "bigint(20)" [pk, increment]
+  space_id "bigint(20)" [not null]
+  image_url "varchar(500)" [not null]
+  is_primary "tinyint(1)" [not null, default: 0]
+  created_at timestamp
+  updated_at timestamp
+  cloudinary_public_id "varchar(255)" [not null]
+}
+
+Table space_layouts {
+  id "bigint(20)" [pk, increment]
+  space_id "bigint(20)" [not null]
+  name "varchar(100)" [not null]
+  type "varchar(20)"
+  capacity "int(10)" [not null]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table users {
+  id "bigint(20)" [pk, increment]
+  name "varchar(255)" [not null]
+  email "varchar(255)" [not null, unique]
+  email_verified_at timestamp
+  password "varchar(255)"
+  remember_token "varchar(100)"
+  created_at timestamp
+  updated_at timestamp
+  phone "varchar(20)"
+  role "enum('organizer','venue_owner','admin')" [not null, default: 'organizer']
+  status "enum('active','suspended')" [not null, default: 'active']
+  google_id "varchar(255)" [unique]
+  deleted_at timestamp
+  profile_photo_url text
+  profile_photo_public_id "varchar(255)"
+}
+
+Table venues {
+  id "bigint(20)" [pk, increment]
+  owner_id "bigint(20)" [not null]
+  name "varchar(255)" [not null]
+  description text
+  address "varchar(255)" [not null]
+  street_address "varchar(255)"
+  latitude "decimal(10,7)"
+  longitude "decimal(10,7)"
+  status "enum('pending','approved','rejected','inactive')" [not null, default: 'pending']
+  created_at timestamp
+  updated_at timestamp
+  is_active_by_owner "tinyint(1)" [not null, default: 1]
+  deleted_at timestamp
+}
+
+Table venue_images {
+  id "bigint(20)" [pk, increment]
+  venue_id "bigint(20)" [not null]
+  image_url "varchar(500)" [not null]
+  is_primary "tinyint(1)" [not null, default: 0]
+  created_at timestamp
+  updated_at timestamp
+  cloudinary_public_id "varchar(255)"
+}
+
+Ref: bookings.customer_id > users.id
+Ref: bookings.venue_id > venues.id
+Ref: booking_details.booking_id > bookings.id
+Ref: booking_details.event_type_id > event_types.id
+Ref: booking_details.package_id > packages.id
+Ref: booking_details.space_id > spaces.id
+Ref: booking_details.space_layout_id > space_layouts.id
+Ref: categories.user_id > users.id
+Ref: favorites.space_id > spaces.id [delete: cascade]
+Ref: favorites.user_id > users.id [delete: cascade]
+Ref: layout_event_types.event_type_id > event_types.id
+Ref: layout_event_types.space_layout_id > space_layouts.id
+Ref: packages.owner_id > users.id
+Ref: package_event_types.event_type_id > event_types.id
+Ref: package_event_types.package_id > packages.id
+Ref: package_items.package_id > packages.id
+Ref: package_items.space_id > spaces.id
+Ref: payments.booking_id > bookings.id
+Ref: reviews.booking_id - bookings.id
+Ref: spaces.venue_id > venues.id
+Ref: space_images.space_id > spaces.id
+Ref: space_layouts.space_id > spaces.id
+Ref: venues.owner_id > users.id
+Ref: venue_images.venue_id > venues.id

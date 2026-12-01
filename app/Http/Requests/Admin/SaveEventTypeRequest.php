@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use App\Models\EventType;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class SaveEventTypeRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user()?->role === 'admin' && $this->user()->status === 'active';
+    }
+
+    public function rules(): array
+    {
+        $uniqueName = Rule::unique('event_types', 'name');
+        $eventType = $this->route('eventType');
+
+        if ($eventType instanceof EventType) {
+            $uniqueName->ignore($eventType);
+        }
+
+        return [
+            'name' => ['required', 'string', 'max:100', $uniqueName],
+        ];
+    }
+}
